@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آلاء ❤️ صاصا</title>
+    <!-- استدعاء خطوط عربية أنيقة من جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #2b0618 0%, #0d0107 100%);
+            color: #fff;
+            position: relative;
+        }
+
+        /* --- شاشة البداية --- */
+        #intro-screen {
+            text-align: center;
+            z-index: 10;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            padding: 20px;
+        }
+
+        .intro-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            color: #ffb3c6;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.7);
+            animation: floatText 2.5s ease-in-out infinite;
+        }
+
+        .enter-btn {
+            background: linear-gradient(45deg, #ff0a54, #ff477e, #ff7096);
+            color: white;
+            border: none;
+            padding: 16px 55px;
+            font-size: 1.6rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 10, 84, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(255, 10, 84, 0.9);
+        }
+
+        .enter-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- الشاشة الرئيسية (المفاجأة) --- */
+        #love-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 20px;
+            max-width: 90%;
+        }
+
+        #love-screen.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 117, 143, 0.35);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 25px rgba(255, 77, 109, 0.2);
+            position: relative;
+        }
+
+        .love-word {
+            font-family: 'Amiri', serif;
+            font-size: 5rem;
+            color: #ff4d6d;
+            text-shadow: 0 0 25px rgba(255, 77, 109, 0.9), 0 0 50px rgba(255, 10, 84, 0.6);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .beating-heart {
+            font-size: 4rem;
+            display: inline-block;
+            margin: 10px 0;
+            animation: heartbeat 1.2s infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 64, 0.8));
+        }
+
+        .names {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffccd5, #ffffff, #ff8fa3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffb3c6;
+            margin-top: 10px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* --- العناصر المتساقطة (ورود وقلوب) --- */
+        .falling-item {
+            position: fixed;
+            top: -50px;
+            z-index: 5;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        /* --- الحركات (Animations) --- */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            60% { transform: scale(1); }
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg) translateX(0px);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(25px);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(-25px);
+                opacity: 0.2;
+            }
+        }
+
+        /* --- التجاوب مع شاشات الموبايل الصغيرة --- */
+        @media (max-width: 480px) {
+            .intro-title { font-size: 2.5rem; }
+            .love-word { font-size: 3.8rem; }
+            .names { font-size: 2.1rem; }
+            .card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة البداية -->
+    <div id="intro-screen">
+        <div class="intro-title">دوسي ✨</div>
+        <button class="enter-btn" onclick="startSurprise()">ادخل</button>
+    </div>
+
+    <!-- الشاشة الرومانسية بعد الضغط -->
+    <div id="love-screen">
+        <div class="card">
+            <div class="love-word">أحبك</div>
+            <div class="beating-heart">❤️</div>
+            <div class="names">آلاء 💕 صاصا</div>
+            <div class="subtitle">كل الدنيا ورد وقلوب عشانك 🌹✨</div>
+        </div>
+    </div>
+
+    <script>
+        const items = ['🌹', '❤️', '🌸', '💖', '🌷', '💕', '🌺', '💗', '✨', '🥀'];
+        let rainInterval;
+
+        function startSurprise() {
+            const intro = document.getElementById('intro-screen');
+            const love = document.getElementById('love-screen');
+
+            // إخفاء شاشة البداية بنعومة
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(0.9)';
+
+            setTimeout(() => {
+                intro.style.display = 'none';
+                love.classList.add('active');
+                
+                // إطلاق موجة كبيرة من الورود والقلوب فوراً عند الدخول
+                for (let i = 0; i < 35; i++) {
+                    setTimeout(createFallingItem, i * 60);
+                }
+
+                // استمرار تساقط الورود والقلوب بشكل مستمر
+                rainInterval = setInterval(createFallingItem, 180);
+            }, 600);
+        }
+
+        function createFallingItem() {
+            const el = document.createElement('div');
+            el.classList.add('falling-item');
+            
+            // اختيار وردة أو قلب عشوائي
+            el.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            // مكان أفقي عشوائي
+            el.style.left = Math.random() * 100 + 'vw';
+            
+            // حجم عشوائي
+            const size = Math.random() * 22 + 18; // بين 18px و 40px
+            el.style.fontSize = size + 'px';
+            
+            // سرعة سقوط عشوائية
+            const duration = Math.random() * 3 + 3; // بين 3 و 6 ثواني
+            el.style.animationDuration = duration + 's';
+
+            document.body.appendChild(el);
+
+            // حذف العنصر بعد انتهاء حركته للحفاظ على سرعة الصفحة
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000);
+        }
+
+        // إضافة قلوب عند لمس أو الضغط في أي مكان بالشاشة بعد الدخول
+        document.addEventListener('click', (e) => {
+            if (document.getElementById('love-screen').classList.contains('active')) {
+                for (let i = 0; i < 5; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerText = ['❤️', '🌹', '💖'][Math.floor(Math.random() * 3)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = (e.clientX + (Math.random() * 60 - 30)) + 'px';
+                    heart.style.top = (e.clientY + (Math.random() * 60 - 30)) + 'px';
+                    heart.style.fontSize = '24px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '20';
+                    heart.style.transition = 'all 1s ease-out';
+                    document.body.appendChild(heart);
+
+                    requestAnimationFrame(() => {
+                        heart.style.transform = `translateY(-80px) scale(1.5)`;
+                        heart.style.opacity = '0';
+                    });
+
+                    setTimeout(() => heart.remove(), 1000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
